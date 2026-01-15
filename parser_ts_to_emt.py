@@ -262,7 +262,7 @@ def process_all_scenarios(base_path,model:cloudpss.Model):
     compare_waveforms(ts_waveforms, ts_step,emt_waveforms,emt_step,save_path) 
     
     return ts_waveforms
-
+'''
 def compare_powerflow(ts_data_path, model):  # only be used for PF comparison
     emt_bus_names, emt_Vm, emt_Va, emt_Pg, emt_Qg, emt_Pl, emt_Ql = run_emt_pf(model=model)
     ts_bus_names, ts_Vm, ts_Va, ts_Pg, ts_Qg, ts_Pl, ts_Ql = run_ts_pf()
@@ -532,7 +532,7 @@ def plot_aligned_results(emt_Vm, emt_Va, ts_Vm, ts_Va, bus_indices):  # AI gener
     
     print(f"电压幅值最大差异: {np.max(np.abs(Vm_diff)):.6f} pu (母线 {max_Vm_diff_idx})")
     print(f"电压相角最大差异: {np.max(np.abs(Va_diff)):.6f} 度 (母线 {max_Va_diff_idx})")
-
+'''
 if __name__ == '__main__':
     os.environ['CLOUDPSS_API_URL'] = 'https://cloudpss.net/'
     cloudpss.setToken('eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MTE1MDEsInVzZXJuYW1lIjoid2FuZ2RrMjMiLCJzY29wZXMiOlsibW9kZWw6OTgzNjciLCJmdW5jdGlvbjo5ODM2NyIsImFwcGxpY2F0aW9uOjMyODMxIl0sInJvbGVzIjpbIndhbmdkazIzIl0sInR5cGUiOiJhcHBseSIsImV4cCI6MTc4MDMwMjczNywibm90ZSI6InRzX2VtdF9wYXJzZXIiLCJpYXQiOjE3NjQ3NTA3Mzd9.EyTVg9U2j9PodugSLO1LWkJ1s9fFtJu2uQZ9Xzz1Y2JDQwDueTWwy0YuMGxX2Ndc-DbfSY9yMG7DQ23tWMFDfw')
