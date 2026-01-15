@@ -1,0 +1,5 @@
+__pycache__/
+.vscode/
+.history/
+data/
+dll_win/

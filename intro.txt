@@ -1,0 +1,91 @@
+DATALIB.DAT=参数(三台发电机的具体参数)
+ieee-39.origin.DAT=数据文件（其他元件的配置信息）
+
+我的最终目的，是用n潮流*m故障的一套设置，生成n*m个对应的机电（TS）仿真结果和电磁（EMT，利用cloudpss api）仿真结果，然后将仿真结果进行对比，打上标记，训练神经网络。
+换言之，两个潮流+故障的设置需要是兼容的。但是目前两个程序的参数上同步性不是很好，需要我手动写程序同步参数设置
+因此，我需要了解如何按我想要的方式设置潮流、故障（TS程序中），你结合ts_sampler_basic告诉我一下
+此外，还需要进行潮流、故障的数据存储，以便应用于EMT仿真的数据设置
+
+本工作有点类似PSASP-CloudPSS算例转换工具！
+
+1、EMT、TS分别如何设置 潮流
+2、EMT、TS分别如何设置 故障
+3、如何进行 数据存储
+4、如何进行 设置参数转换
+
+项目逻辑：用TS生成潮流、故障，存储为npz。EMT读取潮流、故障。
+
+Readme的filenotfounderror有点过时，应该是把qt5core替代原有文件夹中的qt5core
+
+拓扑（各个bus的序号）也得同步，具体来讲，你需要确定psops的序号是怎么编排出来。然后有两种思路
+1、cloudpss按照类似的逻辑直接生成拓扑（难，而且应用范围不广）
+2、采用标准ieee结构，手动去对。。。（ieee-9 ieee-39）
+但是这个往后放放，先把ieee9跑明白
+
+先易后难，从一种类型的单一故障、单个潮流 开始
+
+潮流：
+问题1、生成sample慢的一批——n-1采样永远是断开的
+问题2、不知道这边的发电机和cloudpss的发电机序号是否对应
+        对应！！！DAT的第一列有相应的首字母命名L-line D-load 
+
+故障：
+1、三相故障电阻 ft参数 可选ABC三相
+2、acline fault只有三相短路 和 三相断开
+3、acline fault中的位置参数location在cloudpss中似乎没有，只能通过弄两根线，中间引出故障电阻。
+    因此应该设置loc为0或100，带来的新问题是我
+4、位置同步，搞不清楚那根线————和cloudpss ieee39一样
+5、分不清故障头尾所在——应该跟i j有关系get_acline_i_no(acline_no) get_acline_j_no(acline_no) 
+6、步长如何设置？？？？
+7、逻辑可能是：gen+load算注入功率，gen设置bus类型，如果没有gen就是PQ节点（与load同或P=Q=0）
+
+TODO:通过psops api重建拓扑，输入cloudpss，cloudpss
+除了bus其他的是通过确定的
+
+波形提取：
+1、TS EMT各自result的组成
+TS
+EMT 输出模块，通过引脚匹配发电机
+2、步长匹配
+3、plot
+
+           [0] active power injected to bus i
+           [1] reactive power injected to bus i
+           [2] active power load injected to bus j
+           [3] reactive power load injected to bus j
+
+           [0] nodal voltage amplitude.
+           [1] nodal voltage phase.
+           [2] active power load.
+           [3] reactive power load.
+           [4...] dynamic state variables.
+               induction motor: [4] slip frequency, [5] real part of the inner potential, [6] imaginary part of the inner potential, [7] mechanical torque.
+
+           [0] rotor angle, Deg.
+           [1] rotation speed, Hz.
+           [2] nodal voltage amplitude
+           [3] nodal voltage phase
+           [4] active power generation
+           [5] reactive power generation
+           [6-...] inner potential of generator
+               classic model with constant E': [6] E'.
+               2nd-order model with constant Eq': [6] Eq'.
+               3nd-order model: [6] Eq'.
+               4th-order model: [6] Eq', [7] Ed'.
+               5th-order model: [6] Eq', [7] Ed'', [8] Eq''.
+               6th-order model: [6] Eq', [7] Ed', [8] Ed'', [9] Eq''.
+               solar model: [6] S, [7] T, [8] Vdc, [9] Ipv.
+           The funtion is usually used with self.set_info_ts_step_element_state(). Also see self.get_generator_ts_step_result().
+
+
+1、psops api中get_generator_all_v_set、get_load_all_p_set的返回值单位是什么？如果是pu，基准值在哪里能找到？
+2、get_generator_all_ts_result(第三维有6个参数)返回的是哪些物理量的暂态结果，代码注释里只提到“前6个输出可以被获取”，但没有指明对应的物理量
+3、get_bus_all_ts_result(第三维有6个参数)、get_acline_all_ts_result(第三维有4个参数)也不太清楚返回了什么物理量
+
+
+2025/12/9 ieee-39 origin 3rd
+gen transient 最后两个参数,怀疑是初始状态出力
+gen 的标幺值究竟是啥?
+
+psops会用一个No编排所有bus，从0到busnum-1.如果想获取BUSname，需要使用getbusname
+底下那些行完全没用

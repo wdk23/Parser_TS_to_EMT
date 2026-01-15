@@ -1,0 +1,34 @@
+PSASP6.21 LF
+DE(               Case-name                 )
+9L                                                             
+DE(        Case-Name             )*#SU   E( SB )(Vmax)(Vmin)( Eps)( )( Scheme )
+91                                1000       1001.10000.9000.00010 501         
+DE(No)(       Adj-G      )( Sch.)(Tole.)(AreaName)( Pmax)
+21   1                          0       1               0
+DE(     Bus-Name     )Vbase.Area( Vmax)( Vmin)( CB1 )( CB3 )
+0BBUS-1                 13.8   1      0      0      0      0
+0BBUS-2                  230   1      0      0      0      0
+0BBUS-3                  230   1      0      0      0      0
+DE(      I-Name      )(      J-Name      )( No )(  R  )(  X  )( B/2 )**** T L (        CB        )( CL )( VQP)(  C  )LIM(TCSC)(TPar)
+0LBUS-2               BUS-3                    1    .01   .085   .088   1 0  0                         0     0      0  0 0  0
+DE(      I-Name      )(      J-Name      )( No )(  R  )(  X  )(  TK )(  Rm )(  Xm )**** T PL P (        CB        )( CL )( VQP)(ANG)(  C  )LIMij
+0TBUS-1               BUS-2                    2         .0576      1           200   1 0  0                            0     0    0      0  0  
+DE(     Bus-Name     )( T)(  Pg )(  Qg )(  V0 )( ANG )QGmax.QGmin.PGmax.PGmin.PL.(        CB        )( CL )( VQP ) K%
+0GBUS-3                  0                 1.00      0 99999 -9999 99999  -999  0                         0      0  0
+0GBUS-1                 -1      1      1   1.00      0     0     0     0     0  0                         0      0  0
+DE(     Bus-Name     )(NL)( T)(  Pl )(  Ql )(  V0 )( ANG )QLmax.QLmin.PLmax.PLmin.PL.(        CB        )( CL )( VQP ) K%
+NN0DBUS-3                300   0   1.00    1.0             0     0     0     0     0  0                         0      0
+DE(      CASE NAME, DATE         )*MFlU  EQ      F       (OU1)( DT)( T )(Ang)No
+81  2013/07/31  14:28:35          0       0      0          .1  .01   10  0.0005
+DE(            Case-name                 )
+8S                                                                                                    
+DE(      I-Name      )(      J-Name      )( No )(%)(      Add-Bus     )ABCDKM( Ts )( Te )(  R  )(  X  )
+DELS(MaxDAng )(MinV)(TDVol)MinFr(TDFre)(NG)
+300        500  0.75      1   45      1  -1
+DE(      I-Name      )(      J-Name      )( No )(  R0 )(  X0 )( B0/2)( Tk0 )
+04BUS-2               BUS-3                    1          .255       
+DE(     Bus-Name     )(G)(PL)(V)(PL)(T)(PL)(P)(PL)( Xd' )( Xd")( X2 )( Tj )( Sh )( Ph )
+05BUS-1                 0   0  0   0  0   0  0   0  .0608 .0608 .0608 47.28   100222.75
+05BUS-3                 0   0  0   0  0   0  0   0  .0001 .0001 .0001   999   100222.75
+DE(     Bus-Name     )(No)(T)(PL(K%
+NN06BUS-3                300  0   0  0
