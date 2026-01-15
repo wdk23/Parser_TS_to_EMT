@@ -262,7 +262,7 @@ def process_all_scenarios(base_path,model:cloudpss.Model):
     compare_waveforms(ts_waveforms, ts_step,emt_waveforms,emt_step,save_path) 
     
     return ts_waveforms
-'''
+
 def compare_powerflow(ts_data_path, model):  # only be used for PF comparison
     emt_bus_names, emt_Vm, emt_Va, emt_Pg, emt_Qg, emt_Pl, emt_Ql = run_emt_pf(model=model)
     ts_bus_names, ts_Vm, ts_Va, ts_Pg, ts_Qg, ts_Pl, ts_Ql = run_ts_pf()
@@ -279,7 +279,6 @@ def compare_powerflow(ts_data_path, model):  # only be used for PF comparison
         aligned_data['ts_Vm'], aligned_data['ts_Va'], 
         aligned_data['bus_names']
     )
-    #plot_power_comparison(aligned_data)
     
     return aligned_data
 
@@ -440,55 +439,6 @@ def plot_power_comparison(aligned_data):#AI generated
     print(f"有功负荷最大差异: {np.max(np.abs(Pl_diff)):.6f} MW (母线 {bus_names[max_Pl_diff_idx]})")
     print(f"无功负荷最大差异: {np.max(np.abs(Ql_diff)):.6f} MVar (母线 {bus_names[max_Ql_diff_idx]})")
 
-def align_bus_data(emt_bus_names, emt_Vm, emt_Va, ts_bus_names, ts_Vm, ts_Va):  # AI generated
-    """
-    对齐EMT和TS的母线数据（假设只是顺序打乱，母线名称完全一致）
-    
-    参数:
-    emt_bus_names: EMT系统的母线名称数组 (str格式)
-    emt_Vm: EMT系统的电压幅值数组
-    emt_Va: EMT系统的电压相角数组 (度)
-    ts_bus_names: TS系统的母线名称数组
-    ts_Vm: TS系统的电压幅值数组
-    ts_Va: TS系统的电压相角数组 (度)
-    
-    返回:
-    对齐后的数据：emt_Vm_aligned, emt_Va_aligned, ts_Vm_aligned, ts_Va_aligned, bus_names_sorted
-    """
-    # 确保数组类型
-    emt_bus_names = np.array(emt_bus_names, dtype=str)
-    ts_bus_names = np.array(ts_bus_names, dtype=str)
-    
-    # 检查母线名称是否一致（只是顺序不同）
-    emt_set = set(emt_bus_names)
-    ts_set = set(ts_bus_names)
-    
-    if emt_set != ts_set:
-        print(f"警告: 母线集合不完全一致")
-        print(f"EMT特有母线: {emt_set - ts_set}")
-        print(f"TS特有母线: {ts_set - emt_set}")
-        
-        # 取交集（共同母线）
-        common_buses = sorted(list(emt_set & ts_set))
-    else:
-        common_buses = sorted(list(emt_set))
-    
-    # 创建从母线名称到索引的映射
-    emt_name_to_idx = {name: i for i, name in enumerate(emt_bus_names)}
-    ts_name_to_idx = {name: i for i, name in enumerate(ts_bus_names)}
-    
-    # 按照母线名称排序
-    common_buses_sorted = sorted(common_buses)
-    
-    # 对齐数据
-    emt_Vm_aligned = np.array([emt_Vm[emt_name_to_idx[bus]] for bus in common_buses_sorted])
-    emt_Va_aligned = np.array([emt_Va[emt_name_to_idx[bus]] for bus in common_buses_sorted])
-    ts_Vm_aligned = np.array([ts_Vm[ts_name_to_idx[bus]] for bus in common_buses_sorted])
-    ts_Va_aligned = np.array([ts_Va[ts_name_to_idx[bus]] for bus in common_buses_sorted])
-    
-    # 返回排序后的母线名称作为bus_names_sorted
-    return emt_Vm_aligned, emt_Va_aligned, ts_Vm_aligned, ts_Va_aligned, common_buses_sorted
-
 def plot_aligned_results(emt_Vm, emt_Va, ts_Vm, ts_Va, bus_indices):  # AI generated
     """
     绘制对齐后的电压幅值和相角对比图
@@ -532,7 +482,7 @@ def plot_aligned_results(emt_Vm, emt_Va, ts_Vm, ts_Va, bus_indices):  # AI gener
     
     print(f"电压幅值最大差异: {np.max(np.abs(Vm_diff)):.6f} pu (母线 {max_Vm_diff_idx})")
     print(f"电压相角最大差异: {np.max(np.abs(Va_diff)):.6f} 度 (母线 {max_Va_diff_idx})")
-'''
+
 if __name__ == '__main__':
     os.environ['CLOUDPSS_API_URL'] = 'https://cloudpss.net/'
     cloudpss.setToken('eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MTE1MDEsInVzZXJuYW1lIjoid2FuZ2RrMjMiLCJzY29wZXMiOlsibW9kZWw6OTgzNjciLCJmdW5jdGlvbjo5ODM2NyIsImFwcGxpY2F0aW9uOjMyODMxIl0sInJvbGVzIjpbIndhbmdkazIzIl0sInR5cGUiOiJhcHBseSIsImV4cCI6MTc4MDMwMjczNywibm90ZSI6InRzX2VtdF9wYXJzZXIiLCJpYXQiOjE3NjQ3NTA3Mzd9.EyTVg9U2j9PodugSLO1LWkJ1s9fFtJu2uQZ9Xzz1Y2JDQwDueTWwy0YuMGxX2Ndc-DbfSY9yMG7DQ23tWMFDfw')
